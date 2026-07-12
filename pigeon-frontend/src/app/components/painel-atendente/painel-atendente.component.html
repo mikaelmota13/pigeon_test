@@ -1,0 +1,140 @@
+<div class="painel-container">
+  <p-toast></p-toast>
+
+  <div class="header">
+    <div class="logo-area">
+      <img src="assets/logo-completa.png" alt="Logo Humana" class="logo-clinica">
+    </div>
+    <div class="titulo-central">
+      <h1>Painel Atendente</h1>
+    </div>
+    <div class="guiche-area">
+      <button class="btn-resetar" (click)="abrirConfirmacaoReset()">Resetar Senhas</button>
+      <button class="btn-guiche">Guichê 01</button>
+    </div>
+  </div>
+
+  <p-dialog
+    header="Confirmar Reset"
+    [(visible)]="confirmacaoResetarVisivel"
+    [modal]="true"
+    [closable]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{width: '420px'}">
+    <p class="dialog-mensagem">Tem certeza que deseja remover <strong>todas as senhas</strong>? Esta ação não pode ser desfeita.</p>
+    <ng-template pTemplate="footer">
+      <button class="btn-dialog-cancelar" (click)="confirmacaoResetarVisivel = false">Não, cancelar</button>
+      <button class="btn-dialog-confirmar" (click)="confirmarReset()">Sim, resetar</button>
+    </ng-template>
+  </p-dialog>
+
+ <div class="cards-container">
+    <p-card class="fila-card fila-normal">
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <i class="pi pi-users"></i>
+          <span>FILA COMUM</span>
+        </div>
+      </ng-template>
+      
+      <div class="total-pessoas">{{ statusFilas?.totalNormal || 0 }}</div>
+      <div class="label-pessoas">Pessoas Aguardando</div>
+      
+      <button 
+        pButton 
+        label="CHAMAR PRÓXIMA" 
+        class="btn-full btn-red"
+        [disabled]="processando || (statusFilas?.totalNormal || 0) === 0"
+        (click)="chamarProximaFichaNormal()">
+      </button>
+    </p-card>
+
+    <p-card class="fila-card fila-preferencial">
+      <ng-template pTemplate="header">
+        <div class="card-header">
+          <i class="pi pi-heart"></i>
+          <span>FILA PREFERENCIAL</span>
+        </div>
+      </ng-template>
+      
+      <div class="total-pessoas">{{ statusFilas?.totalPreferencial || 0 }}</div>
+      <div class="label-pessoas">Pessoas Aguardando</div>
+      
+      <button 
+        pButton 
+        label="CHAMAR PRÓXIMA" 
+        class="btn-full btn-green"
+        [disabled]="processando || (statusFilas?.totalPreferencial || 0) === 0"
+        (click)="chamarProximaFichaPreferencial()">
+      </button>
+    </p-card>
+  </div>
+
+  <!-- Última Chamada -->
+ <p-card class="ultima-chamada-card">
+  <div class="card-title">ÚLTIMA CHAMADA</div>
+    <div class="ultima-chamada-content" [style.background-color]="getCorFundo()">
+      
+      <div *ngIf="ultimaFichaChamada; else semChamada">
+        <div class="numero-ultima">{{ ultimaFichaChamada.numero }}</div>
+        <div class="tipo-ultima">{{ ultimaFichaChamada.tipoDescricao }}</div>
+      </div>
+      <ng-template #semChamada>
+        <div class="sem-chamada">Nenhuma ficha chamada ainda</div>
+      </ng-template>
+    </div>
+  </p-card>
+
+  <!-- Histórico de Chamadas -->
+<div class="titulo-secao">HISTÓRICO DE ATENDIMENTOS</div>
+  <p-card class="historico-card">
+    <div *ngIf="historicoCompleto.length > 0; else semHistorico">
+      <p-table [value]="historicoCompleto" styleClass="p-datatable-striped">
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 20%">Senha</th>
+            <th style="width: 25%">Tipo</th>
+            <th style="width: 25%">Horário</th>
+            <th style="width: 30%">Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ficha>
+          <tr>
+            <td>
+              <strong>
+                {{ ficha.numero }}
+              </strong>
+            </td>
+            <td>{{ ficha.tipoDescricao }}</td>
+            <td>{{ formatarDataHora(ficha.dataHoraGeracao) }}</td>
+            
+            <td class="action-cell">
+              <!-- Keep the 'Chamar' button label/color unchanged when clicked. Disable if already called -->
+              <button
+                class="btn-padrao"
+                [ngClass]="calledSet.has(ficha.numero) ? 'btn-chamar' : 'btn-chamar-initial'"
+                [disabled]="processando || attendedSet.has(ficha.numero)"
+                (click)="onChamarClick(ficha)">
+                Chamar
+              </button>
+
+              <!-- New 'Atendido' button with orange background -->
+              <button
+                class="btn-padrao btn-atendido"
+                [disabled]="processando || attendedSet.has(ficha.numero)"
+                (click)="marcarAtendido(ficha)">
+                Atendido
+              </button>
+            </td>
+                      </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <ng-template #semHistorico>
+      <div class="sem-historico">
+        <p>Nenhum atendimento registrado</p>
+      </div>
+    </ng-template>
+  </p-card>
+</div>

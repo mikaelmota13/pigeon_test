@@ -1,0 +1,42 @@
+<div class="totem-container">
+  <p-toast position="center" styleClass="toast-modal-custom"></p-toast>
+
+  <div class="header">
+    <img src="assets/logo-completa.png" alt="Logo Clínica Amiga" class="logo-clinica">
+    <p class="subtitle">Bem-vindo! Retire sua senha:</p>
+  </div>
+
+  <div class="botoes-container">
+    <button 
+      pButton 
+      class="botao-fila botao-normal"
+      [disabled]="processando"
+      (click)="gerarFichaNormal()">
+      <div class="botao-content">
+        <i class="pi pi-user icon-grande"></i>
+        <div class="botao-texto">
+          <div class="botao-titulo">ATENDIMENTO</div>
+          <div class="botao-subtitulo">COMUM</div>
+        </div>
+      </div>
+    </button>
+
+    <button 
+      pButton 
+      class="botao-fila botao-preferencial"
+      [disabled]="processando"
+      (click)="gerarFichaPreferencial()">
+      <div class="botao-content">
+        <i class="pi pi-heart icon-grande"></i>
+        <div class="botao-texto">
+          <div class="botao-titulo">ATENDIMENTO</div>
+          <div class="botao-subtitulo">PREFERENCIAL</div>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <div class="footer">
+    <p>*Idosos, gestantes e pessoas com deficiência.</p>
+  </div>
+</div>

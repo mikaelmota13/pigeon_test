@@ -1,0 +1,22 @@
+services:
+  pigeon-backend:
+    image: pigeon-backend:latest
+    container_name: pigeon-backend
+    ports:
+      - "8081:8080"
+    environment:
+      - JAVA_TOOL_OPTIONS=-Dserver.address=0.0.0.0
+    restart: unless-stopped
+
+  pigeon-frontend:
+    image: pigeon-frontend:latest
+    container_name: pigeon-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - pigeon-backend
+    restart: unless-stopped
+
+networks:
+  default:
+    name: pigeon-net

@@ -1,0 +1,41 @@
+<div class="display-tv-container">
+<audio #announcementAudio src="assets/Announcement sound effect.mp3" preload="auto"></audio>
+  <div class="content-center">
+    
+    <div class="chamada-atual-container">
+      <div class="chamada-card" [style.background-color]="getCorFundo()">
+        <div class="chamada-label">CHAMANDO AGORA</div>
+        <div class="numero-ficha">{{ fichaAtual?.numero || '---' }}</div>
+        
+        <div class="info-inferior">
+          <div class="tipo-ficha">{{ getTipoTexto() }}</div>
+          <div class="guiche">Guichê 01</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="historico-container">
+      <div class="historico-header">ÚLTIMAS CHAMADAS</div>
+      <div class="historico-lista">
+        <div class="historico-vazio" *ngIf="historicoFichas.length === 0">Aguardando Chamadas...</div>
+        <div class="historico-item" 
+             *ngFor="let ficha of historicoFichas; trackBy: trackByNumero"
+             [class.historico-normal]="ficha.tipo === TipoFila.NORMAL"
+             [class.historico-preferencial]="ficha.tipo === TipoFila.PREFERENCIAL">
+          {{ ficha.numero }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="data-hora">
+      <span><i class="pi pi-calendar"></i> {{ dataHoraAtual | date:'dd/MM/yyyy' }}</span>
+       <span><i class="pi pi-clock"></i> {{ dataHoraAtual | date:'HH:mm' }}</span>
+    </div>
+    <!-- enable sound control for autoplay policies -->
+    <div class="sound-control">
+      <button *ngIf="!audioEnabled" class="btn-enable-sound p-button p-component" (click)="enableSound()">Ativar Som</button>
+    </div>
+  </div>
+</div>

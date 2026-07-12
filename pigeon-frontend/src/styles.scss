@@ -1,0 +1,148 @@
+/* Importar PrimeNG Themes e PrimeIcons */
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+/* Reset e configurações globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variáveis de cores do projeto Pigeon */
+:root {
+  --primary-red: #FD3235;
+  --primary-red-hover: #CE153B;
+  --primary-green: #00C851;
+  --primary-green-hover: #00A843;
+  --background-light: #F5F7FA;
+  --card-background: #FFFFFF;
+  --text-dark: #2C3E50;
+  --text-gray: #7F8C8D;
+  --border-radius-sm: 12px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Fonte padrão - IBM Plex Sans */
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* HTML e body full height */
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+/* Customizações PrimeNG */
+.p-component {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* Botões customizados */
+.p-button {
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.p-button-red {
+  background: var(--primary-red);
+  border-color: var(--primary-red);
+}
+
+.p-button-red:hover {
+  background: var(--primary-red-hover) !important;
+  border-color: var(--primary-red-hover) !important;
+}
+
+.p-button-green {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+}
+
+.p-button-green:hover {
+  background: var(--primary-green-hover) !important;
+  border-color: var(--primary-green-hover) !important;
+}
+
+/* Cards customizados */
+.p-card {
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease;
+}
+
+.p-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Animações suaves */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Classes utilitárias */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-bold {
+  font-weight: 700;
+}
+
+.text-blue {
+  color: var(--primary-blue);
+}
+
+.text-green {
+  color: var(--primary-green);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  body {
+    font-size: 14px;
+  }
+}
+

@@ -1,0 +1,19 @@
+{
+  "name": "pigeon-printer-service",
+  "version": "1.0.0",
+  "description": "Serviço local para imprimir bilhetes gerados pelo Pigeon (impressão silenciosa)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "pdf-to-printer": "^4.0.0",
+    "puppeteer": "^20.9.0"
+  }
+}

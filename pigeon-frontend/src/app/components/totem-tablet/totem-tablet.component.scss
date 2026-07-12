@@ -1,0 +1,193 @@
+.totem-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+::ng-deep .toast-modal-custom {
+    width: 600px !important;
+    max-width: 95vw;
+}
+::ng-deep .toast-modal-custom .p-toast-message {
+    height: 200px !important;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6) !important;
+
+  .p-toast-summary {
+        font-size: 35px !important;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        line-height: 1.2;
+        margin-left: 20px;
+    }
+
+    .p-toast-detail {
+        font-size: 40px !important;
+        display: block;
+        font-weight: 300; 
+        line-height: 1.1;
+        margin-left: 20px;
+        
+    }
+}
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+.logo-clinica {
+  width: 100%;             
+  max-width: 550px;        
+  height: auto;          
+  margin-bottom: 10px;   
+}
+
+  .subtitle {
+    color: var(--text-gray);
+    font-size: 2.5rem;
+    font-weight: 500;
+  }
+}
+
+.botoes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+  max-width: 800px;
+  flex: 1;
+  justify-content: center;
+}
+
+.botao-fila {
+  width: 100%;
+  height: 350px;
+  border-radius: var(--border-radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  padding: 2rem;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(-4px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.botao-normal {
+  background: linear-gradient(135deg, #FE3434 100%);
+  
+  &:hover:not(:disabled) {
+    background: linear-gradient (135deg, #FE3434 0%, #CE153B 100%);
+  }
+}
+
+/* Force override of PrimeNG theme which may style .p-button with a blue background */
+::ng-deep button.p-button.botao-fila.botao-normal,
+::ng-deep .p-button.botao-fila.botao-normal {
+  background: linear-gradient(135deg, #00A843 100%) !important;
+  border: none !important;
+  color: #fff !important;
+}
+::ng-deep button.p-button.botao-fila.botao-normal:hover,
+::ng-deep .p-button.botao-fila.botao-normal:hover {
+  background: linear-gradient(135deg, #00A843 0%, #008835 100%) !important;
+}
+
+.botao-preferencial {
+  background: linear-gradient(135deg, var(--primary-red) 0%, #FE3434 100%);
+  
+  &:hover {
+    background: linear-gradient(135deg, #FE3434 0%, #CE153B 100%);
+  }
+}
+
+.botao-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  color: white;
+  gap: 3rem;
+  padding-left: 3rem;
+}
+
+.icon-grande {
+  font-size: 9rem;
+  flex-shrink: 0;
+}
+
+.botao-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.botao-titulo {
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.botao-subtitulo {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 0.5rem;
+
+  p {
+    color: var(--text-gray);
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+}
+
+/* Animação de pulse para os botões */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.botao-fila:not(:disabled) {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Responsividade para tablets menores */
+@media (max-width: 1024px) {
+  .botao-fila {
+    height: 300px;
+  }
+
+  .icon-grande {
+    font-size: 5rem;
+  }
+
+  .botao-titulo {
+    font-size: 2.5rem;
+  }
+
+  .botao-subtitulo {
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,27 @@
+# Multi-stage Dockerfile that builds the Angular frontend and the Spring Boot backend
+# then packages the frontend into the backend's static resources so a single image
+# serves both the API and the web UI.
+
+### Frontend build stage
+FROM node:18 AS frontend-build
+WORKDIR /workspace/frontend
+COPY pigeon-frontend/package*.json ./
+RUN npm install --legacy-peer-deps
+COPY pigeon-frontend/ .
+RUN npm run build
+
+### Backend build stage (Maven)
+FROM maven:3.8.8-eclipse-temurin-17 AS backend-build
+WORKDIR /workspace
+COPY pigeon-backend /workspace/pigeon-backend
+# Copy compiled frontend output into backend static resources
+COPY --from=frontend-build /workspace/frontend/dist/frontend /workspace/pigeon-backend/src/main/resources/static
+RUN mvn -f /workspace/pigeon-backend/pom.xml -DskipTests package
+
+### Runtime image
+FROM eclipse-temurin:17-jre-jammy
+WORKDIR /app
+COPY --from=backend-build /workspace/pigeon-backend/target/pigeon-backend-*.jar /app/app.jar
+EXPOSE 8080
+ENV JAVA_OPTS=""
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /app/app.jar"]
